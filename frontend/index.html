@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clarai • Marksheet lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#182b42;font:16px/1.55 system-ui}main{max-width:960px;margin:auto;padding:4vw}
+header{display:flex;justify-content:space-between;align-items:center;color:#3055b7}h1{letter-spacing:-.05em;font-size:clamp(30px,5vw,48px);margin:32px 0 0}
+section{background:white;border:1px solid #dae2ed;border-radius:18px;padding:24px;margin:18px 0}
+p,small{color:#506179}label,b{font-weight:600}input,button,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #c2ccdb;max-width:100%;background:white;color:inherit}
+button{cursor:pointer;background:#294cb6;color:white;border:none;padding:10px 18px}button:hover{background:#173687}
+.flex{display:flex;align-items:center;flex-wrap:wrap;gap:14px}#question{flex:1;min-width:180px}
+.track{background:#eff3fa;height:16px;flex:1;border-radius:5px;overflow:hidden}.fill{height:100%;background:#4664d9}.other{background:#00877b}
+.row{display:flex;align-items:center;gap:12px;margin:5px 0}.row span{min-width:70px;text-align:right}
+h3{margin-bottom:5px}#status{color:#893625}#legend{overflow-wrap:anywhere}h2{margin:0}
+</style>
+<main>
+<header><strong>◩ &nbsp; CLARAI</strong><small>01 &nbsp; / &nbsp; Marksheet lab</small></header>
+<h1>Compare exam results</h1>
+<p>Use one row per student. Put the student ID first, then one column per subject with marks out of 100.</p>
+<section>
+<div class="flex"><label>Current batch<br><input id="current" type="file" accept=".csv"></label>
+<label>Previous batch (optional)<br><input id="previous" type="file" accept=".csv"></label>
+<button id="demo">Try sample</button></div>
+<p>Simple UTF-8 CSV only. Both files must use the same subject names. Marks stay in this browser.</p>
+<form class="flex"><input id="question" maxlength="500" required placeholder="Which subjects have the highest total marks?" aria-label="Question"><button>Ask Ollama</button></form>
+<small>Only your question goes to local Ollama. Check the selected metric below.</small>
+</section>
+<section>
+<div class="flex"><select id="metric" aria-label="Metric"><option value="sum">Total marks by subject</option><option value="mean">Average marks by subject</option><option value="pass">Pass rate by subject</option></select>
+<label>Pass mark ≥ <input type="number" min="0" max="100" value="40" id="cut" required></label></div>
+<div id="status" role="status"></div><p id="legend"></p><div id="chart">Choose a CSV or try the sample.</div>
+</section></main>
+<script src="analysis.js"></script><script src="app.js"></script></html>

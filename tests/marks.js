@@ -1,0 +1,10 @@
+const assert = require("node:assert/strict");
+const read = name => require("node:fs").readFileSync("samples/"+name+".csv","utf8");
+const analyze = require("../frontend/analysis");
+const current = analyze(read("current"),40);
+assert.deepEqual(current.stats.get("Math"),{sum:260,mean:65,pass:75});
+assert.equal(current.stats.get("English").pass,100);
+assert.equal(current.all,50);
+assert.equal(analyze(read("previous"),40).stats.get("Physics").sum,245);
+for(const row of ["a,","a,101","a,-1","a,10\na,20"]) assert.throws(()=>analyze("id,M\n"+row,40));
+console.log("Marksheet checks passed");

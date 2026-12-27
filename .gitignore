@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.env*
+node_modules/
+uploads/
+models/
+*.csv
+!samples/*.csv
+*.pdf
+*.xlsx
+*.docx
+*.sql
+*.wav
+*.db
